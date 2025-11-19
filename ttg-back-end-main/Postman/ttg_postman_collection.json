@@ -1,0 +1,1852 @@
+{
+	"info": {
+		"_postman_id": "239462ce-9827-4244-90e3-6741520ba3ae",
+		"name": "TTG BACK-END",
+		"description": "Todas as rotas, incluindo download de templates e upload de notas por planilha.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27380596",
+		"_collection_link": "https://galactic-crater-358308.postman.co/workspace/My-Workspace~c1de1920-3edb-4827-8531-f5359a332ab3/collection/27380596-239462ce-9827-4244-90e3-6741520ba3ae?action=share&source=collection_link&creator=27380596"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "Login: adm",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"token\", jsonData.access_token);\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"guilhermeos@fieb.org.br\",\r\n    \"senha\": \"senha\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/login",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login: aln",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let jsonData = pm.response.json();\r",
+									"pm.collectionVariables.set(\"token\", jsonData.access_token);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"carla.souza@email.com\",\r\n    \"senha\": \"senha\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/login",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Esqueci a senha",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"gaclaudino.13@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/forgot-password",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"forgot-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Aluno",
+			"item": [
+				{
+					"name": "Cadastrar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"GC\",\r\n    \"email\": \"gaclaudino@protonmail.com\",\r\n    \"telefone\": \"12312312313\",\r\n    \"ra\": \"12312313\",\r\n    \"curso\": \"Engenharia de Computação\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/alunos",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"alunos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/alunos/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"alunos",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/alunos/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"alunos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Bruno da Silva Costa\",\r\n    \"email\": \"bruno.costa@email.com\",\r\n    \"telefone\": \"11999990002\",\r\n    \"ra\": \"2023002\",\r\n    \"curso\": \"Engenharia de Produção\",\r\n    \"feedback\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/alunos/2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"alunos",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/alunos/31",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"alunos",
+								"31"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orientador",
+			"item": [
+				{
+					"name": "Cadastrar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Prof. Dr. Carlos Andrade\",\r\n    \"email\": \"carlos.andrade@faculdade.com\",\r\n    \"telefone\": \"11987654321\",\r\n    \"id_tipo_orientador\": [1, 2],\r\n    \"departamento\": \"Engenharia de Software\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/orientadores",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orientadores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/orientadores",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orientadores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/orientadores/24",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orientadores",
+								"24"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id_tipo_orientador\": [\r\n        1\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/orientadores/24",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orientadores",
+								"24"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/orientadores/24",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"orientadores",
+								"24"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Empresa",
+			"item": [
+				{
+					"name": "Cadastrar",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Consultoria Beta\",\n  \"cnpj\": \"98.765.432/0002-22\",\n  \"descricao\": \"Consultoria em gestão e processos de negócio.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/empresas",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"empresas"
+							]
+						},
+						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/empresas",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"empresas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/empresas/3",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"empresas",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Rodolfinho soluções ltda\",\r\n    \"cnpj\": \"1111111\",\r\n    \"descricao\": \"Cachorro quente\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/empresas/7",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"empresas",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/empresas/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"empresas",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cliente Representante",
+			"item": [
+				{
+					"name": "Cadastrar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nome\": \"João Testador\",\r\n  \"email\": \"joao.teste@techsolutions.com\",\r\n  \"telefone\": \"71999991234\",\r\n  \"id_empresa\": 4\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/clientes/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes/7",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								"7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"João Testador Editado\",\r\n    \"telefone\": \"71987654321\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/clientes/20",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								"20"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/clientes/200",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"clientes",
+								"200"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Projeto",
+			"item": [
+				{
+					"name": "dashboard",
+					"item": [
+						{
+							"name": "Detalhes do Projeto",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/projetos/1/dashboard-details",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"projetos",
+										"1",
+										"dashboard-details"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rota da Equipe do Projeto",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"nome\": \"teste\",\r\n    \"email\": \"teste\",\r\n    \"telefone\": \"11111\",\r\n    \"ra\": \"1234\",\r\n    \"curso\": \"Engenharia de Computação\"\r\n}"
+								},
+								"url": {
+									"raw": "{{baseURL}}/projetos/4/dashboard-team",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"projetos",
+										"4",
+										"dashboard-team"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar todos os projetos",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/projetos/dashboard/all",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"projetos",
+										"dashboard",
+										"all"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Cadastrar",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Reino de Deus | Jesus\",\r\n    \"descricao\": \"Projetinho do Senhor\",\r\n    \"data_ini\": \"2025-02-12\",\r\n    \"data_fim\": \"2025-12-10\",\r\n    \"status\": \"Ativo\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/projetos",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"projetos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/projetos",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"projetos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/projetos/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"projetos",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"SENAI CIMATEC TTG | Gabriel de Araujo Claudino\",\r\n    \"descricao\": \"Projeto para a trilha tecnico gestor\",\r\n    \"data_ini\": \"2025-02-12\",\r\n    \"data_fim\": \"2025-12-10\",\r\n    \"status\": \"Ativo\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/projetos/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"projetos",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Feedback Aluno",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id_projeto\": 4,\r\n    \"feedback\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/alunos/14/feedback",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"alunos",
+								"14",
+								"feedback"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar feedbacks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/projetos/4/feedbacks?semestre=20251",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"projetos",
+								"4",
+								"feedbacks"
+							],
+							"query": [
+								{
+									"key": "semestre",
+									"value": "20251"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Equipes",
+			"item": [
+				{
+					"name": "Criar Equipe",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Equipe Gabriel\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Equipes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Equipe",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Equipe Alpha V2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Equipe",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Adicionar Membro",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id_equipe\": 5,\n    \"id_usuarios\": [\n        14,\n        15,\n        16\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/membros",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"membros"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Membros da Equipe",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/4/membros",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"4",
+								"membros"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Membro da Equipe",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/1/membros/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"1",
+								"membros",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Relacionar Equipe/Projeto",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_equipe\": 1,\n  \"id_projeto\": 1,\n  \"semestre\": 20241,\n  \"fase\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/projetos",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"projetos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Relacionamento Equipe/Projeto",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fase\": \"2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/projetos/1/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"projetos",
+								"1",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Relacionamento Equipe/Projeto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/projetos/1/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"projetos",
+								"1",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Definir Lider da Equipe",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_projeto\": 1,\n  \"id_usuario\": 1,\n  \"semestre\": 20241\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/lideranca",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"lideranca"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Lider da Equipe",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/lideranca/1/1/20241",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"lideranca",
+								"1",
+								"1",
+								"20241"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Adicionar Orientador ao Projeto",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_projeto\": 1,\n  \"id_usuario\": 2,\n  \"id_tipo_orientador\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/equipes/orientadores",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"orientadores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Orientador do Projeto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/equipes/orientadores/1/2/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"equipes",
+								"orientadores",
+								"1",
+								"2",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notas",
+			"item": [
+				{
+					"name": "Individual",
+					"item": [
+						{
+							"name": "Criar Nota Individual",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id_usuario\": 1,\n  \"id_projeto\": 1,\n  \"semestre\": 20241,\n  \"MIF\": 10.0,\n  \"NFEP\": 9.5,\n  \"CDIF\": 8.0,\n  \"CIP\": 8.5,\n  \"CIP_MAX\": 7.0,\n  \"OETI\": 9.0,\n  \"OGPI\": 8.0,\n  \"AAI\": 9.5,\n  \"ACI\": 8.5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/notas/individuais",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"individuais"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Notas Individuais por Aluno",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/notas/individuais/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"individuais",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Editar Nota Individual",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id_usuario\": 1,\n  \"id_projeto\": 1,\n  \"semestre\": 20241,\n  \"MIF\": 1.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/notas/individuais/1/1/20241",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"individuais",
+										"1",
+										"1",
+										"20241"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remover Nota Individual",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/notas/individuais/1/1/20241",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"individuais",
+										"1",
+										"1",
+										"20241"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Equipe F1",
+					"item": [
+						{
+							"name": "Criar Nota Equipe F1",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id_projeto\": 1,\n  \"id_equipe\": 1,\n  \"semestre\": 20241,\n  \"APP\": 10.0,\n  \"OET\": 9.0,\n  \"OGP\": 8.0,\n  \"A360\": 7.0,\n  \"NEP_F1\": 6.0,\n  \"PM_Canvas\": 5.0,\n  \"Plano_Projeto\": 4.0,\n  \"Cronograma\": 3.0,\n  \"Primeira_Entrega\": 2.0,\n  \"Entregas\": 1.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Notas Equipe F1",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f1/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f1",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Editar Nota Equipe F1",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id_projeto\": 1,\n  \"id_equipe\": 1,\n  \"semestre\": 20241,\n  \"APP\": 1.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f1/1/1/20241",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f1",
+										"1",
+										"1",
+										"20241"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remover Nota Equipe F1",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f1/1/1/20241",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f1",
+										"1",
+										"1",
+										"20241"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Equipe F2",
+					"item": [
+						{
+							"name": "Criar Nota Equipe F2",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id_projeto\": 1,\n  \"id_equipe\": 1,\n  \"semestre\": 20241,\n  \"NEP_F1\": 10.0,\n  \"OET\": 9.0,\n  \"OGP\": 8.0,\n  \"A360\": 7.0,\n  \"ED\": 6.0,\n  \"SD\": 5.0,\n  \"APE\": 4.0,\n  \"NEEP\": 3.0,\n  \"Entregas\": 2.0,\n  \"Resumo_Executivo\": 1.0,\n  \"Caderno_de_Entregas_Final\": 10.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f2",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar Notas Equipe F2",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f2/1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f2",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Editar Nota Equipe F2",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id_projeto\": 1,\n  \"id_equipe\": 1,\n  \"semestre\": 20241,\n  \"NEP_F1\": 1.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f2/1/1/20241",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f2",
+										"1",
+										"1",
+										"20241"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remover Nota Equipe F2",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/notas/equipe/f2/1/1/20241",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"notas",
+										"equipe",
+										"f2",
+										"1",
+										"1",
+										"20241"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Template",
+					"item": [
+						{
+							"name": "Download Template Individual",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/upload/template/individual",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"upload",
+										"template",
+										"individual"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Download Template Equipe (Fase 1)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/upload/template/equipe?fase=1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"upload",
+										"template",
+										"equipe"
+									],
+									"query": [
+										{
+											"key": "fase",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Download Template Equipe (Fase 2)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseURL}}/upload/template/equipe?fase=2",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"upload",
+										"template",
+										"equipe"
+									],
+									"query": [
+										{
+											"key": "fase",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Notas Individuais",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/Gabriel/Desktop/template_notas_individuais_20252.xlsx"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/upload/notas/individual",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"upload",
+										"notas",
+										"individual"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Notas Equipe F1",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/Gabriel/Desktop/template_notas_equipe_fase_1_20252.xlsx"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/upload/notas/equipe/f1",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"upload",
+										"notas",
+										"equipe",
+										"f1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Notas Equipe F2",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/Gabriel/Desktop/template_notas_equipe_fase_2_20252.xlsx"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseURL}}/upload/notas/equipe/f2",
+									"host": [
+										"{{baseURL}}"
+									],
+									"path": [
+										"upload",
+										"notas",
+										"equipe",
+										"f2"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Encontros",
+			"item": [
+				{
+					"name": "Criar Encontro",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"data\": \"2025-10-16\",\n  \"minutos_reuniao\": 60,\n  \"id_projeto\": 1,\n  \"id_tipo_encontro\": 1,\n  \"anotacoes\": \"Discussão inicial do projeto.\",\n  \"id_lider\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/encontros/",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Encontros por Projeto",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/encontros/projeto/2",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								"projeto",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Encontro",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"anotacoes\": \"Anotações atualizadas.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/encontros/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Encontro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/encontros/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Tipos de Encontro",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/encontros/tipos",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								"tipos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Frequência",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id_usuario\": 1,\n  \"id_encontro\": 1,\n  \"presente\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/encontros/frequencia",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								"frequencia"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Frequência por Encontro",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/encontros/frequencia/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"encontros",
+								"frequencia",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Who I am?",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/me",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"me"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "root",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://127.0.0.1:8000"
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
